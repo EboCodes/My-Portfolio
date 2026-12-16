@@ -44,7 +44,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
 <style>
 /* TOKENS */
@@ -495,7 +494,7 @@ body::before {
 }
 .project-img-wrap { overflow: hidden; position: relative; }
 .project-img {
-  width: 100%; aspect-ratio: 16/10;
+  width: 100%; height: auto; aspect-ratio: 16/10;
   object-fit: cover;
   filter: grayscale(30%) brightness(0.85);
   transition: filter 0.5s ease, transform 0.6s cubic-bezier(0.25,0.46,0.45,0.94);
@@ -589,7 +588,9 @@ body::before {
   font-size: 0.85rem; color: var(--muted);
   transition: color 0.2s;
 }
-.contact-link i { color: var(--gold); width: 16px; text-align: center; }
+.contact-link .ico { color: var(--gold); width: 16px; height: 16px; flex: none; }
+.ico { width: 1em; height: 1em; display: inline-block; vertical-align: -0.125em; }
+.footer-socials .ico { width: 18px; height: 18px; }
 .contact-link:hover { color: var(--cream); }
 
 .contact-form { display: flex; flex-direction: column; gap: 1rem; }
@@ -665,11 +666,11 @@ body::before {
 }
 .footer-socials a:hover { color: var(--gold); }
 
-.reveal {
+.js .reveal {
   opacity: 0; transform: translateY(24px);
   transition: opacity 0.7s ease, transform 0.7s ease;
 }
-.reveal.visible { opacity: 1; transform: none; }
+.js .reveal.visible { opacity: 1; transform: none; }
 
 /* MOBILE HERO BACKGROUND PHOTO */
 .hero-mobile-bg {
@@ -697,6 +698,7 @@ body::before {
 @media (max-width: 1024px) {
   .projects-grid { grid-template-columns: 1fr 1fr; }
   .project-card.featured { grid-column: span 2; }
+  .projects-grid { grid-auto-flow: dense; }
   .about-inner { gap: 4rem; }
   .contact-inner { gap: 4rem; }
 }
@@ -856,8 +858,8 @@ body::before {
       </div>
       <div class="stat-divider"></div>
       <div class="stat">
-        <span class="stat-num">100%</span>
-        <span class="stat-label">Client satisfaction</span>
+        <span class="stat-num">2</span>
+        <span class="stat-label">Live ordering platforms</span>
       </div>
       <div class="stat-divider"></div>
       <p style="font-size:0.88rem;color:var(--muted);max-width:340px;font-weight:300;line-height:1.7;font-style:italic;">
@@ -1001,248 +1003,10 @@ body::before {
 
     <div class="projects-grid reveal">
 
-      <!-- WanderWise -->
-      <a href="https://wanderwiseguide.vercel.app/" target="_blank" class="project-card featured">
-        <div class="project-img-wrap">
-          <img src="wise.png" alt="WanderWise Travel Guide" class="project-img" loading="lazy">
-          <div class="project-arrow"><i class="fas fa-arrow-up-right-from-square"></i></div>
-        </div>
-        <div class="project-body">
-          <div class="project-meta">
-            <span class="project-cat">Travel / CMS</span>
-            <span class="project-year">2026</span>
-          </div>
-          <div class="project-name">WanderWise — Travel Guides for USA & Europe</div>
-          <p class="project-desc">A full editorial travel blog with a custom-built admin CMS, Firebase Firestore backend, Firebase Authentication, and SEO-optimised structure. No WordPress — built entirely from scratch.</p>
-          <div class="project-stack">
-            <span class="stack-tag">HTML5</span>
-            <span class="stack-tag">CSS3</span>
-            <span class="stack-tag">JavaScript</span>
-            <span class="stack-tag">Firebase</span>
-            <span class="stack-tag">Vercel</span>
-          </div>
-        </div>
-      </a>
-
-      <!-- LeadWax FX -->
-      <a href="https://leadwaxfx.vercel.app/" target="_blank" class="project-card">
-        <div class="project-img-wrap">
-          <img src="leadwax.png" alt="LeadWax FX" class="project-img" loading="lazy">
-          <div class="project-arrow"><i class="fas fa-arrow-up-right-from-square"></i></div>
-        </div>
-        <div class="project-body">
-          <div class="project-meta">
-            <span class="project-cat">Fintech / Trading</span>
-            <span class="project-year">2025</span>
-          </div>
-          <div class="project-name">LeadWax FX — Forex Signals & Mentorship</div>
-          <p class="project-desc">Professional forex trading platform with signal subscriptions, mentorship booking, Paystack payment integration, and a live performance tracker.</p>
-          <div class="project-stack">
-            <span class="stack-tag">HTML5</span>
-            <span class="stack-tag">CSS3</span>
-            <span class="stack-tag">JavaScript</span>
-            <span class="stack-tag">Paystack</span>
-          </div>
-        </div>
-      </a>
-
-      <!-- LawGuild -->
-      <a href="https://lawguild-nu.vercel.app/" target="_blank" class="project-card">
-        <div class="project-img-wrap">
-          <img src="lawguild.webp" alt="LawGuild Legal Chamber" class="project-img" loading="lazy">
-          <div class="project-arrow"><i class="fas fa-arrow-up-right-from-square"></i></div>
-        </div>
-        <div class="project-body">
-          <div class="project-meta">
-            <span class="project-cat">Legal / Professional</span>
-            <span class="project-year">2025</span>
-          </div>
-          <div class="project-name">LawGuild Legal Chamber</div>
-          <p class="project-desc">Professional landing page for a legal services firm with client intake form, service highlights, and accessibility-first design.</p>
-          <div class="project-stack">
-            <span class="stack-tag">HTML5</span>
-            <span class="stack-tag">Tailwind</span>
-            <span class="stack-tag">JavaScript</span>
-          </div>
-        </div>
-      </a>
-
-      <!-- Lawanson Realty -->
-      <a href="https://lawanson-realty.vercel.app/" target="_blank" class="project-card featured">
-        <div class="project-img-wrap">
-          <img src="lawanson.webp" alt="Lawanson Realty" class="project-img" loading="lazy">
-          <div class="project-arrow"><i class="fas fa-arrow-up-right-from-square"></i></div>
-        </div>
-        <div class="project-body">
-          <div class="project-meta">
-            <span class="project-cat">Real Estate</span>
-            <span class="project-year">2025</span>
-          </div>
-          <div class="project-name">Lawanson Realty</div>
-          <p class="project-desc">Modern responsive real estate site with property listings, search and filter, and a professional brand presence.</p>
-          <div class="project-stack">
-            <span class="stack-tag">HTML5</span>
-            <span class="stack-tag">Tailwind</span>
-            <span class="stack-tag">JavaScript</span>
-          </div>
-        </div>
-      </a>
-
-      <!-- JoshLens -->
-      <a href="https://joshlens.netlify.app" target="_blank" class="project-card">
-        <div class="project-img-wrap">
-          <img src="joshlens.webp" alt="JoshLens Photography" class="project-img" loading="lazy">
-          <div class="project-arrow"><i class="fas fa-arrow-up-right-from-square"></i></div>
-        </div>
-        <div class="project-body">
-          <div class="project-meta">
-            <span class="project-cat">Photography / Booking</span>
-            <span class="project-year">2024</span>
-          </div>
-          <div class="project-name">JoshLens - Photography & Booking</div>
-          <p class="project-desc">Photography portfolio and booking site with gallery, interactive booking form, and testimonials.</p>
-          <div class="project-stack">
-            <span class="stack-tag">HTML5</span>
-            <span class="stack-tag">Tailwind</span>
-            <span class="stack-tag">Formspree</span>
-          </div>
-        </div>
-      </a>
-
-      <!-- Mowalek -->
-      <a href="https://mowalekevents.netlify.app" target="_blank" class="project-card">
-        <div class="project-img-wrap">
-          <img src="mowalek.png" alt="Mowalek Bridals" class="project-img" loading="lazy">
-          <div class="project-arrow"><i class="fas fa-arrow-up-right-from-square"></i></div>
-        </div>
-        <div class="project-body">
-          <div class="project-meta">
-            <span class="project-cat">Events / Bridal</span>
-            <span class="project-year">2024</span>
-          </div>
-          <div class="project-name">Mowalek Bridals</div>
-          <p class="project-desc">Mobile-first bridal and event services landing page highlighting catering, bridal prep, and event décor.</p>
-          <div class="project-stack">
-            <span class="stack-tag">HTML5</span>
-            <span class="stack-tag">Tailwind</span>
-            <span class="stack-tag">JavaScript</span>
-          </div>
-        </div>
-      </a>
-
-      <!-- Serenity Wellness -->
-      <a href="https://serenitywellnessclinic.vercel.app/" target="_blank" class="project-card">
-        <div class="project-img-wrap">
-          <img src="wellness2.png" alt="Serenity Wellness" class="project-img" loading="lazy">
-          <div class="project-arrow"><i class="fas fa-arrow-up-right-from-square"></i></div>
-        </div>
-        <div class="project-body">
-          <div class="project-meta">
-            <span class="project-cat">Wellness / Health</span>
-            <span class="project-year">2024</span>
-          </div>
-          <div class="project-name">Serenity Wellness Clinic</div>
-          <p class="project-desc">Clean, responsive wellness clinic website built with users in mind — smooth UX with a calm, professional brand feel.</p>
-          <div class="project-stack">
-            <span class="stack-tag">HTML5</span>
-            <span class="stack-tag">Tailwind</span>
-            <span class="stack-tag">JavaScript</span>
-          </div>
-        </div>
-      </a>
-
-      <!-- CityPulse -->
-      <a href="https://citypulselive.netlify.app" target="_blank" class="project-card">
-        <div class="project-img-wrap">
-          <img src="citypulse.png" alt="CityPulse Live" class="project-img" loading="lazy">
-          <div class="project-arrow"><i class="fas fa-arrow-up-right-from-square"></i></div>
-        </div>
-        <div class="project-body">
-          <div class="project-meta">
-            <span class="project-cat">Entertainment</span>
-            <span class="project-year">2024</span>
-          </div>
-          <div class="project-name">CityPulse Live</div>
-          <p class="project-desc">Concert and movie premiere booking page with countdown timer, ticket tiers, and a booking form linked to Google Sheets.</p>
-          <div class="project-stack">
-            <span class="stack-tag">HTML5</span>
-            <span class="stack-tag">Tailwind</span>
-            <span class="stack-tag">JavaScript</span>
-          </div>
-        </div>
-      </a>
-
-      <!-- skoolMealPal -->
-      <a href="https://skoolmealpal.vercel.app/" target="_blank" class="project-card featured">
-        <div class="project-img-wrap">
-          <img src="mealpal.png" alt="skoolMealPal" class="project-img" loading="lazy">
-          <div class="project-arrow"><i class="fas fa-arrow-up-right-from-square"></i></div>
-        </div>
-        <div class="project-body">
-          <div class="project-meta">
-            <span class="project-cat">EdTech / Food</span>
-            <span class="project-year">2025</span>
-          </div>
-          <div class="project-name">skoolMealPal - School Food Ordering Platform</div>
-          <p class="project-desc">Students browse meals by school, place orders with live tracking. Vendors manage menus and payments. Full cart, checkout, and vendor login.</p>
-          <div class="project-stack">
-            <span class="stack-tag">React</span>
-            <span class="stack-tag">Node.js</span>
-            <span class="stack-tag">MongoDB</span>
-            <span class="stack-tag">Tailwind</span>
-          </div>
-        </div>
-      </a>
-
-       <!-- Italianbridgenigeria -->
-      <a href="https://www.italianbridgenigeria.com/" target="_blank" class="project-card featured">
-        <div class="project-img-wrap">
-          <img src="italianbridge.jpg" alt="Italian Bridge Hub - Nigeria" class="project-img" loading="lazy">
-          <div class="project-arrow"><i class="fas fa-arrow-up-right-from-square"></i></div>
-        </div>
-        <div class="project-body">
-          <div class="project-meta">
-            <span class="project-cat">Interior Design / Construction</span>
-            <span class="project-year">2026</span>
-          </div>
-          <div class="project-name">Italian Bridge Hub - Nigeria</div>
-          <p class="project-desc">
-           Corporate website for Italian Bridge Enterprises, built with a fully custom WordPress theme to showcase Italian building materials and manufacturing partnerships.</p>
-          <div class="project-stack">
-            <span class="stack-tag">PHP</span>
-            <span class="stack-tag">CSS</span>
-            <span class="stack-tag">WordPress</span>
-            <span class="stack-tag">WordPress Custom Theme</span>
-          </div>
-        </div>
-      </a>
-      
-        <!-- The Healers Embassy -->
-      <a href="https://thehealersembassy.org" target="_blank" class="project-card">
-        <div class="project-img-wrap">
-          <img src="healers.png" alt="The Healers Embassy" class="project-img" loading="lazy">
-          <div class="project-arrow"><i class="fas fa-arrow-up-right-from-square"></i></div>
-        </div>
-        <div class="project-body">
-          <div class="project-meta">
-            <span class="project-cat">Business Services</span>
-            <span class="project-year">2025</span>
-          </div>
-          <div class="project-name">The Healers Embassy</div>
-          <p class="project-desc">Single-page business and consultation site with a service catalog (trust setup, EIN filing, DBA guidance, affidavits, astrology consultations), an about section, and a contact form for booking consultations.</p>
-          <div class="project-stack">
-            <span class="stack-tag">HTML5</span>
-            <span class="stack-tag">CSS3</span>
-            <span class="stack-tag">JavaScript</span>
-          </div>
-        </div>
-      </a>
-
-              <!-- Kinka Kippa -->
-        <a href="https://www.kinkakippa.com/" target="_blank" class="project-card featured">
+      <a href="https://www.kinkakippa.com/" target="_blank" rel="noopener noreferrer" class="project-card featured">
           <div class="project-img-wrap">
-            <img src="kinkakippa.png" alt="Kinka Kippa" class="project-img" loading="lazy">
-            <div class="project-arrow"><i class="fas fa-arrow-up-right-from-square"></i></div>
+            <img src="kinkakippa.webp" width="1600" height="876" decoding="async" alt="Kinka Kippa" class="project-img" loading="lazy">
+            <div class="project-arrow"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" d="M14 3h7v7M21 3l-9 9M19 14v7H3V5h7"/></svg></div>
           </div>
           <div class="project-body">
             <div class="project-meta">
@@ -1260,12 +1024,11 @@ body::before {
             </div>
           </div>
         </a>
-        
-        <!-- Parkside Snack Shack -->
-        <a href="https://www.parksidesnackshack.com/" target="_blank" class="project-card">
+
+      <a href="https://www.parksidesnackshack.com/" target="_blank" rel="noopener noreferrer" class="project-card">
           <div class="project-img-wrap">
-            <img src="parksidesnackshack.png" alt="Parkside Snack Shack" class="project-img" loading="lazy">
-            <div class="project-arrow"><i class="fas fa-arrow-up-right-from-square"></i></div>
+            <img src="parksidesnackshack.webp" width="1600" height="876" decoding="async" alt="Parkside Snack Shack" class="project-img" loading="lazy">
+            <div class="project-arrow"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" d="M14 3h7v7M21 3l-9 9M19 14v7H3V5h7"/></svg></div>
           </div>
           <div class="project-body">
             <div class="project-meta">
@@ -1284,6 +1047,232 @@ body::before {
           </div>
         </a>
 
+      <a href="https://leadwaxfx.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-card">
+        <div class="project-img-wrap">
+          <img src="leadwax.webp" width="1536" height="671" decoding="async" alt="LeadWax FX" class="project-img" loading="lazy">
+          <div class="project-arrow"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" d="M14 3h7v7M21 3l-9 9M19 14v7H3V5h7"/></svg></div>
+        </div>
+        <div class="project-body">
+          <div class="project-meta">
+            <span class="project-cat">Fintech / Trading</span>
+            <span class="project-year">2025</span>
+          </div>
+          <div class="project-name">LeadWax FX — Forex Signals & Mentorship</div>
+          <p class="project-desc">Professional forex trading platform with signal subscriptions, mentorship booking, Paystack payment integration, and a live performance tracker.</p>
+          <div class="project-stack">
+            <span class="stack-tag">HTML5</span>
+            <span class="stack-tag">CSS3</span>
+            <span class="stack-tag">JavaScript</span>
+            <span class="stack-tag">Paystack</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="https://wanderwiseguide.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-card featured">
+        <div class="project-img-wrap">
+          <img src="wise.webp" width="1600" height="707" decoding="async" alt="WanderWise Travel Guide" class="project-img" loading="lazy">
+          <div class="project-arrow"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" d="M14 3h7v7M21 3l-9 9M19 14v7H3V5h7"/></svg></div>
+        </div>
+        <div class="project-body">
+          <div class="project-meta">
+            <span class="project-cat">Travel / CMS</span>
+            <span class="project-year">2026</span>
+          </div>
+          <div class="project-name">WanderWise — Travel Guides for USA & Europe</div>
+          <p class="project-desc">A full editorial travel blog with a custom-built admin CMS, Firebase Firestore backend, Firebase Authentication, and SEO-optimised structure. No WordPress — built entirely from scratch.</p>
+          <div class="project-stack">
+            <span class="stack-tag">HTML5</span>
+            <span class="stack-tag">CSS3</span>
+            <span class="stack-tag">JavaScript</span>
+            <span class="stack-tag">Firebase</span>
+            <span class="stack-tag">Vercel</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="https://skoolmealpal.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-card featured">
+        <div class="project-img-wrap">
+          <img src="mealpal.webp" width="1366" height="683" decoding="async" alt="skoolMealPal" class="project-img" loading="lazy">
+          <div class="project-arrow"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" d="M14 3h7v7M21 3l-9 9M19 14v7H3V5h7"/></svg></div>
+        </div>
+        <div class="project-body">
+          <div class="project-meta">
+            <span class="project-cat">EdTech / Food</span>
+            <span class="project-year">2025</span>
+          </div>
+          <div class="project-name">skoolMealPal - School Food Ordering Platform</div>
+          <p class="project-desc">Students browse meals by school, place orders with live tracking. Vendors manage menus and payments. Full cart, checkout, and vendor login.</p>
+          <div class="project-stack">
+            <span class="stack-tag">React</span>
+            <span class="stack-tag">Node.js</span>
+            <span class="stack-tag">MongoDB</span>
+            <span class="stack-tag">Tailwind</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="https://thehealersembassy.org" target="_blank" rel="noopener noreferrer" class="project-card">
+        <div class="project-img-wrap">
+          <img src="healers.webp" width="1600" height="1000" decoding="async" alt="The Healers Embassy" class="project-img" loading="lazy">
+          <div class="project-arrow"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" d="M14 3h7v7M21 3l-9 9M19 14v7H3V5h7"/></svg></div>
+        </div>
+        <div class="project-body">
+          <div class="project-meta">
+            <span class="project-cat">Business Services</span>
+            <span class="project-year">2025</span>
+          </div>
+          <div class="project-name">The Healers Embassy</div>
+          <p class="project-desc">Single-page business and consultation site with a service catalog (trust setup, EIN filing, DBA guidance, affidavits, astrology consultations), an about section, and a contact form for booking consultations.</p>
+          <div class="project-stack">
+            <span class="stack-tag">HTML5</span>
+            <span class="stack-tag">CSS3</span>
+            <span class="stack-tag">JavaScript</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="https://lawanson-realty.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-card">
+        <div class="project-img-wrap">
+          <img src="lawanson.webp" width="1366" height="683" decoding="async" alt="Lawanson Realty" class="project-img" loading="lazy">
+          <div class="project-arrow"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" d="M14 3h7v7M21 3l-9 9M19 14v7H3V5h7"/></svg></div>
+        </div>
+        <div class="project-body">
+          <div class="project-meta">
+            <span class="project-cat">Real Estate</span>
+            <span class="project-year">2025</span>
+          </div>
+          <div class="project-name">Lawanson Realty</div>
+          <p class="project-desc">Modern responsive real estate site with property listings, search and filter, and a professional brand presence.</p>
+          <div class="project-stack">
+            <span class="stack-tag">HTML5</span>
+            <span class="stack-tag">Tailwind</span>
+            <span class="stack-tag">JavaScript</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="https://www.italianbridgenigeria.com/" target="_blank" rel="noopener noreferrer" class="project-card featured">
+        <div class="project-img-wrap">
+          <img src="italianbridge.webp" width="1000" height="562" decoding="async" alt="Italian Bridge Hub - Nigeria" class="project-img" loading="lazy">
+          <div class="project-arrow"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" d="M14 3h7v7M21 3l-9 9M19 14v7H3V5h7"/></svg></div>
+        </div>
+        <div class="project-body">
+          <div class="project-meta">
+            <span class="project-cat">Interior Design / Construction</span>
+            <span class="project-year">2026</span>
+          </div>
+          <div class="project-name">Italian Bridge Hub - Nigeria</div>
+          <p class="project-desc">
+           Corporate website for Italian Bridge Enterprises, built with a fully custom WordPress theme to showcase Italian building materials and manufacturing partnerships.</p>
+          <div class="project-stack">
+            <span class="stack-tag">PHP</span>
+            <span class="stack-tag">CSS</span>
+            <span class="stack-tag">WordPress</span>
+            <span class="stack-tag">WordPress Custom Theme</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="https://lawguild-nu.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-card">
+        <div class="project-img-wrap">
+          <img src="lawguild.webp" width="1366" height="683" decoding="async" alt="LawGuild Legal Chamber" class="project-img" loading="lazy">
+          <div class="project-arrow"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" d="M14 3h7v7M21 3l-9 9M19 14v7H3V5h7"/></svg></div>
+        </div>
+        <div class="project-body">
+          <div class="project-meta">
+            <span class="project-cat">Legal / Professional</span>
+            <span class="project-year">2025</span>
+          </div>
+          <div class="project-name">LawGuild Legal Chamber</div>
+          <p class="project-desc">Professional landing page for a legal services firm with client intake form, service highlights, and accessibility-first design.</p>
+          <div class="project-stack">
+            <span class="stack-tag">HTML5</span>
+            <span class="stack-tag">Tailwind</span>
+            <span class="stack-tag">JavaScript</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="https://joshlens.netlify.app" target="_blank" rel="noopener noreferrer" class="project-card">
+        <div class="project-img-wrap">
+          <img src="joshlens.webp" width="1366" height="683" decoding="async" alt="JoshLens Photography" class="project-img" loading="lazy">
+          <div class="project-arrow"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" d="M14 3h7v7M21 3l-9 9M19 14v7H3V5h7"/></svg></div>
+        </div>
+        <div class="project-body">
+          <div class="project-meta">
+            <span class="project-cat">Photography / Booking</span>
+            <span class="project-year">2024</span>
+          </div>
+          <div class="project-name">JoshLens - Photography & Booking</div>
+          <p class="project-desc">Photography portfolio and booking site with gallery, interactive booking form, and testimonials.</p>
+          <div class="project-stack">
+            <span class="stack-tag">HTML5</span>
+            <span class="stack-tag">Tailwind</span>
+            <span class="stack-tag">Formspree</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="https://mowalekevents.netlify.app" target="_blank" rel="noopener noreferrer" class="project-card">
+        <div class="project-img-wrap">
+          <img src="mowalek.webp" width="1366" height="683" decoding="async" alt="Mowalek Bridals" class="project-img" loading="lazy">
+          <div class="project-arrow"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" d="M14 3h7v7M21 3l-9 9M19 14v7H3V5h7"/></svg></div>
+        </div>
+        <div class="project-body">
+          <div class="project-meta">
+            <span class="project-cat">Events / Bridal</span>
+            <span class="project-year">2024</span>
+          </div>
+          <div class="project-name">Mowalek Bridals</div>
+          <p class="project-desc">Mobile-first bridal and event services landing page highlighting catering, bridal prep, and event décor.</p>
+          <div class="project-stack">
+            <span class="stack-tag">HTML5</span>
+            <span class="stack-tag">Tailwind</span>
+            <span class="stack-tag">JavaScript</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="https://serenitywellnessclinic.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-card featured">
+        <div class="project-img-wrap">
+          <img src="wellness2.webp" width="1366" height="683" decoding="async" alt="Serenity Wellness" class="project-img" loading="lazy">
+          <div class="project-arrow"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" d="M14 3h7v7M21 3l-9 9M19 14v7H3V5h7"/></svg></div>
+        </div>
+        <div class="project-body">
+          <div class="project-meta">
+            <span class="project-cat">Wellness / Health</span>
+            <span class="project-year">2024</span>
+          </div>
+          <div class="project-name">Serenity Wellness Clinic</div>
+          <p class="project-desc">Clean, responsive wellness clinic website built with users in mind — smooth UX with a calm, professional brand feel.</p>
+          <div class="project-stack">
+            <span class="stack-tag">HTML5</span>
+            <span class="stack-tag">Tailwind</span>
+            <span class="stack-tag">JavaScript</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="https://citypulselive.netlify.app" target="_blank" rel="noopener noreferrer" class="project-card">
+        <div class="project-img-wrap">
+          <img src="citypulse.webp" width="1366" height="683" decoding="async" alt="CityPulse Live" class="project-img" loading="lazy">
+          <div class="project-arrow"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" d="M14 3h7v7M21 3l-9 9M19 14v7H3V5h7"/></svg></div>
+        </div>
+        <div class="project-body">
+          <div class="project-meta">
+            <span class="project-cat">Entertainment</span>
+            <span class="project-year">2024</span>
+          </div>
+          <div class="project-name">CityPulse Live</div>
+          <p class="project-desc">Concert and movie premiere booking page with countdown timer, ticket tiers, and a booking form linked to Google Sheets.</p>
+          <div class="project-stack">
+            <span class="stack-tag">HTML5</span>
+            <span class="stack-tag">Tailwind</span>
+            <span class="stack-tag">JavaScript</span>
+          </div>
+        </div>
+      </a>
+
     </div>
   </div>
 </section>
@@ -1299,24 +1288,23 @@ body::before {
           Have a project in mind, a site that needs improving, or just want to explore what's possible? I'd like to hear about it.
         </p>
         <div class="contact-info">
-          <a href="https://www.linkedin.com/in/ebofin-ayobami-a791591a3/" target="_blank" class="contact-link">
-            <i class="fab fa-linkedin"></i>
+          <a href="https://www.linkedin.com/in/ebofin-ayobami-a791591a3/" target="_blank" rel="noopener noreferrer" class="contact-link">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
             LinkedIn — Ebofin Ayobami
           </a>
-          <a href="https://x.com/ebocodes" target="_blank" class="contact-link">
-            <i class="fab fa-x-twitter"></i>
+          <a href="https://x.com/ebocodes" target="_blank" rel="noopener noreferrer" class="contact-link">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 1.15h7.6l5.24 6.93 6.06-6.93Zm-1.29 19.5h2.04L6.48 3.24H4.3l13.31 17.41Z"/></svg>
             Twitter/X — @ebocodes
           </a>
-          <a href="https://github.com/EboCodes" target="_blank" class="contact-link">
-            <i class="fab fa-github"></i>
+          <a href="https://github.com/EboCodes" target="_blank" rel="noopener noreferrer" class="contact-link">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
             GitHub — EboCodes
           </a>
         </div>
       </div>
 
       <form class="contact-form reveal" id="contact-form" action="https://formspree.io/f/xblykbrv" method="POST">
-        <input type="hidden" name="_captcha" value="false">
-        <input type="hidden" name="_template" value="box">
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         <div class="form-row">
           <div class="form-field">
             <label class="form-label" for="cf-name">Name</label>
@@ -1348,9 +1336,9 @@ body::before {
       <a href="#home" class="footer-logo">Ebofin<em>Ayobami</em></a>
       <p class="footer-copy">© <span id="year"></span> Ebofin Ayobami. All rights reserved.</p>
       <div class="footer-socials">
-        <a href="https://www.linkedin.com/in/ebofin-ayobami-a791591a3/" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
-        <a href="https://x.com/ebocodes" target="_blank" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
-        <a href="https://github.com/EboCodes" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/ebofin-ayobami-a791591a3/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
+        <a href="https://x.com/ebocodes" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 1.15h7.6l5.24 6.93 6.06-6.93Zm-1.29 19.5h2.04L6.48 3.24H4.3l13.31 17.41Z"/></svg></a>
+        <a href="https://github.com/EboCodes" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg></a>
       </div>
     </div>
   </div>
@@ -1358,61 +1346,6 @@ body::before {
 
 <div id="toast-container"></div>
 
-<script>
-  // Year
-  document.getElementById('year').textContent = new Date().getFullYear();
-
-  // Nav scroll
-  const nav = document.getElementById('nav');
-  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 40), { passive: true });
-
-  // Mobile burger
-  const burger = document.getElementById('nav-burger');
-  const drawer = document.getElementById('nav-drawer');
-  burger.addEventListener('click', () => {
-    const open = drawer.classList.toggle('open');
-    burger.querySelectorAll('span')[0].style.transform = open ? 'rotate(45deg) translate(4px,4px)' : '';
-    burger.querySelectorAll('span')[1].style.opacity   = open ? '0' : '';
-    burger.querySelectorAll('span')[2].style.transform = open ? 'rotate(-45deg) translate(4px,-4px)' : '';
-  });
-  drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-    drawer.classList.remove('open');
-    burger.querySelectorAll('span').forEach(s => { s.style.transform = ''; s.style.opacity = ''; });
-  }));
-
-  // Scroll reveal
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
-  }, { threshold: 0.12 });
-  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-  // Toast
-  function showToast(msg, type = 'success') {
-    const c = document.getElementById('toast-container');
-    const t = document.createElement('div');
-    t.className = 'toast' + (type === 'error' ? ' error' : '');
-    t.textContent = msg;
-    c.appendChild(t);
-    setTimeout(() => t.remove(), 4000);
-  }
-
-  // Contact form
-  document.getElementById('contact-form').addEventListener('submit', function(e) {
-    e.preventDefault();
-    const btn = document.getElementById('form-submit');
-    const fd  = new FormData(this);
-    if (!fd.get('name') || !fd.get('email') || !fd.get('subject') || !fd.get('message')) {
-      showToast('Please fill in all fields.', 'error'); return;
-    }
-    btn.textContent = 'Sending…'; btn.disabled = true;
-    fetch(this.action, { method: 'POST', body: fd, headers: { Accept: 'application/json' } })
-      .then(r => {
-        if (r.ok) { showToast('Message sent. I\'ll be in touch.'); this.reset(); }
-        else showToast('Something went wrong. Try again.', 'error');
-      })
-      .catch(() => showToast('Error sending message.', 'error'))
-      .finally(() => { btn.textContent = 'Send message →'; btn.disabled = false; });
-  });
-</script>
+<script src="main.js" defer></script>
 </body>
 </html>
